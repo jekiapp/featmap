@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Todo PRD: Settings</title>
+<style>
+  body { margin: 0; min-height: 0; font-family: system-ui, sans-serif; color: #1c1c1f; background: #f4f2fb; }
+  .phone { width: 360px; height: 800px; margin: 0 auto; background: #fff; box-sizing: border-box; padding: 28px 20px; display: flex; flex-direction: column; }
+  @media (min-width: 400px) { body { padding: 24px 0; } }
+  h1 { font-size: 22px; margin: 0 0 18px; }
+  .row { display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid #ececef; }
+  .field { border: 1px solid #dcdce1; border-radius: 12px; padding: 14px; margin-bottom: 12px; color: #8b8b93; }
+  .note { color: #8b8b93; text-align: center; margin: auto; }
+  .error { background: #fdeceb; color: #a8261c; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+  .chips { display: flex; gap: 8px; margin-bottom: 16px; }
+  .chips span { flex: 1; text-align: center; padding: 10px; border: 1px solid #dcdce1; border-radius: 999px; }
+  .done span { text-decoration: line-through; color: #8b8b93; }
+  .chips .on { border-color: #5232bf; color: #5232bf; font-weight: 700; }
+  .btn { margin-top: auto; background: #5232bf; color: #fff; text-align: center; padding: 16px; border-radius: 14px; font-weight: 700; }
+
+  /* Page layout around the phones; the phone files leave this out. */
+  body { padding: 32px; }
+  .board { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+  .col h2 { font-size: 14px; margin: 0 0 10px; }
+  .col .phone { border: 2px solid #1c1c1f; border-radius: 36px; overflow: hidden; }
+</style>
+</head>
+<body>
+<!-- An example PRD mockup page. Each phone below is copied into its own file in phones/. -->
+<h1>Settings</h1>
+<div class="board">
+  <section class="col">
+    <h2>Menu</h2>
+    <div class="phone">
+  <h1>Settings</h1>
+  <div class="row "><span>Reminders</span><b>On</b></div>
+  <div class="row "><span>Log out</span><b></b></div>
+    </div>
+  </section>
+  <section class="col">
+    <h2>Reminders</h2>
+    <div class="phone">
+  <h1>Reminders</h1>
+  <div class="row "><span>Remind me</span><b>On</b></div>
+  <div class="row "><span>Time</span><b>08:00</b></div>
+  <div class="btn">Save</div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

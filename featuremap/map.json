@@ -1,0 +1,149 @@
+{
+  "id": "featmap-example",
+  "text": "Todo",
+  "collapsed": false,
+  "children": [
+    {
+      "id": "tasks",
+      "text": "Tasks",
+      "collapsed": false,
+      "children": [
+        {
+          "id": "tasks-today",
+          "text": "Today",
+          "collapsed": false,
+          "children": [
+            {
+              "id": "tasks-today-empty",
+              "text": "Empty",
+              "collapsed": false,
+              "children": [],
+              "page": "example/phones/today-empty.html"
+            },
+            {
+              "id": "tasks-today-done",
+              "text": "All done",
+              "collapsed": false,
+              "children": [],
+              "page": "example/phones/today-done.html"
+            }
+          ],
+          "page": "example/phones/today.html",
+          "side": "right",
+          "color": "hsl(30, 75%, 39%)"
+        },
+        {
+          "id": "tasks-add",
+          "text": "Add task",
+          "collapsed": false,
+          "children": [
+            {
+              "id": "tasks-add-once",
+              "text": "Once",
+              "collapsed": false,
+              "children": [],
+              "page": "example/phones/add-once.html"
+            },
+            {
+              "id": "tasks-add-repeat",
+              "text": "Repeat",
+              "collapsed": false,
+              "children": [
+                {
+                  "id": "tasks-add-repeat-failed",
+                  "text": "Failed",
+                  "collapsed": false,
+                  "children": [],
+                  "page": "example/phones/add-failed.html"
+                }
+              ],
+              "page": "example/phones/add-repeat.html"
+            }
+          ],
+          "page": "example/phones/add.html",
+          "side": "left",
+          "color": "hsl(297, 72%, 40%)"
+        },
+        {
+          "id": "tasks-detail",
+          "text": "Task detail",
+          "collapsed": false,
+          "children": [],
+          "page": "example/phones/detail.html",
+          "side": "bottom",
+          "color": "hsl(237, 69%, 41%)"
+        }
+      ],
+      "color": "hsl(76, 66%, 39%)"
+    },
+    {
+      "id": "lists",
+      "text": "Lists",
+      "collapsed": false,
+      "children": [
+        {
+          "id": "lists-all",
+          "text": "All lists",
+          "collapsed": false,
+          "children": [
+            {
+              "id": "lists-new",
+              "text": "New list",
+              "collapsed": false,
+              "children": [],
+              "page": "example/phones/list-new.html"
+            }
+          ],
+          "page": "example/phones/lists.html",
+          "side": "right",
+          "color": "hsl(297, 79%, 40%)"
+        },
+        {
+          "id": "lists-owner",
+          "text": "Owner View",
+          "collapsed": false,
+          "children": [],
+          "page": "example/phones/shared-owner.html",
+          "side": "left",
+          "color": "hsl(185, 69%, 39%)"
+        },
+        {
+          "id": "lists-guest",
+          "text": "Guest View",
+          "collapsed": false,
+          "children": [],
+          "page": "example/phones/shared-guest.html",
+          "side": "bottom",
+          "color": "hsl(233, 62%, 37%)"
+        }
+      ],
+      "color": "hsl(14, 71%, 38%)"
+    },
+    {
+      "id": "settings",
+      "text": "Settings",
+      "collapsed": false,
+      "children": [
+        {
+          "id": "settings-menu",
+          "text": "Menu",
+          "collapsed": false,
+          "children": [],
+          "page": "example/phones/settings.html",
+          "side": "right",
+          "color": "hsl(40, 63%, 41%)"
+        },
+        {
+          "id": "settings-reminders",
+          "text": "Reminders",
+          "collapsed": false,
+          "children": [],
+          "page": "example/phones/reminders.html",
+          "side": "left",
+          "color": "hsl(205, 78%, 34%)"
+        }
+      ],
+      "color": "hsl(290, 66%, 32%)"
+    }
+  ]
+}

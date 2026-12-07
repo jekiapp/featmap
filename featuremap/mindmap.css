@@ -1,0 +1,96 @@
+.mm {
+  position: relative;
+  overflow: hidden;
+  outline: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  background-color: #faf9fd;
+  background-image: radial-gradient(#e4e0ee 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.mm.is-panning { cursor: grabbing; }
+
+.mm-stage { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.mm-links { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+.mm-links path { fill: none; stroke-width: 2.5; stroke-linecap: round; }
+
+.mm-node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: 260px;
+  padding: 8px 14px;
+  border: 2px solid var(--branch);
+  border-radius: 12px;
+  background: #fff;
+  color: #1c1c1f;
+  font-size: 14px;
+  line-height: 1.35;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+/* Roots. */
+.mm-depth-1 { background: var(--branch); color: #fff; font-size: 17px; font-weight: 700; padding: 12px 20px; }
+/* A root's direct children: solid in their own color. Deeper nodes stay outlined. */
+.mm-depth-2 { background: var(--branch); color: #fff; font-weight: 700; }
+.mm-node.is-selected { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #6745d8; z-index: 1; }
+
+.mm-label { display: block; min-width: 24px; outline: none; }
+.mm-label[contenteditable='plaintext-only'] { cursor: text; user-select: text; }
+
+.mm-toggle,
+.mm-add {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 2px solid var(--branch, #1c1c1f);
+  border-radius: 50%;
+  background: #fff;
+  color: #1c1c1f;
+  font: 700 11px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.mm-toggle { top: 50%; right: -12px; margin-top: -10px; }
+.mm-node[data-side='left'] .mm-toggle { right: auto; left: -12px; }
+.mm-add { bottom: -12px; left: 50%; margin-left: -10px; display: none; }
+/* Top and bottom branches carry the collapse circle on their outer edge. */
+.mm-node[data-side='top'] .mm-toggle,
+.mm-node[data-side='bottom'] .mm-toggle { right: auto; left: 50%; margin: 0 0 0 -10px; }
+.mm-node[data-side='top'] .mm-toggle { top: -12px; }
+.mm-node[data-side='bottom'] .mm-toggle { top: auto; bottom: -12px; }
+/* The add button moves aside where the bottom edge is already taken. */
+.mm-node[data-side='bottom'] .mm-add { bottom: auto; left: auto; top: 50%; right: -12px; margin: -10px 0 0; }
+.mm-node:hover .mm-add,
+.mm-node.is-selected .mm-add { display: block; }
+
+.mm-focus {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  display: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--branch);
+  border-radius: 50%;
+  background: #fff;
+  color: #1c1c1f;
+  font: 700 11px/1 system-ui, sans-serif;
+  text-decoration: none;
+}
+.mm-node:hover .mm-focus:not([hidden]),
+.mm-node.is-selected .mm-focus:not([hidden]) { display: grid; }
+
+.mm-page { margin-top: 6px; text-align: center; }
+.mm-page-actions { display: flex; justify-content: center; align-items: center; gap: 10px; white-space: nowrap; }
+.mm-page-toggle { padding: 2px 8px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: 600 11px/1.4 system-ui, sans-serif; cursor: pointer; }
+/* content-box keeps the stroke outside the scaled screen, so it never clips the mockup. */
+.mm-page-window { box-sizing: content-box; margin: 0 auto 8px; position: relative; overflow: hidden; border: 2px solid #1c1c1f; border-radius: 17px; background: #fff; }
+/* Clicks pass through to the node, so selecting and panning still work over a preview. */
+.mm-page iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; }
+.mm-open { color: inherit; font-size: 12px; font-weight: 600; }
+/* Expanded, the Hide button reads as a text link, matching Open. */
+.mm-page-toggle[aria-expanded='true'] { padding: 0; border: 0; border-radius: 0; font: inherit; font-size: 12px; font-weight: 600; text-decoration: underline; }
