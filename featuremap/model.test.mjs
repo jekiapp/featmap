@@ -194,3 +194,12 @@ test('a map that leaves colors out still compares equal to itself', () => {
   assert.equal(signature(data), signature(data));
   assert.notEqual(signature(data), signature({ ...data, text: 'other' }));
 });
+
+test('a first-level node opened on its own spreads its children like a root', () => {
+  const data = { id: 'm', text: 'm', children: [{ id: 't', text: 'T', children: [{ id: 'b', text: 'B', children: [1, 2, 3, 4, 5].map((i) => ({ id: `c${i}`, text: 'c' })) }] }] };
+  const view = () => isolate(normalize(data), 'b').children[0].children;
+  assert.deepEqual(view().map((c) => c.side), ['right', 'left', 'bottom', 'top', 'right']);
+  assert.equal(new Set(view().map((c) => c.color)).size, 1);
+  assert.deepEqual(view(), view()); // the same colors and sides on every load
+  assert.equal(normalize(data).children[0].color, normalize(data).children[0].color);
+});

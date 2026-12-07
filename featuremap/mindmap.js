@@ -269,8 +269,8 @@ export class MindMap {
       if (!node.collapsed) node.children.forEach((c) => walk(c, depth + 1));
     };
     const shown = isolate(this.root, this.focusId);
-    const top = this.focusId && !this.root.children.some((c) => c.id === this.focusId) ? 2 : 1;
-    shown.children.forEach((node) => walk(node, top));
+    const branchFocus = Boolean(this.focusId) && !this.root.children.some((c) => c.id === this.focusId);
+    shown.children.forEach((node) => walk(node, branchFocus ? 2 : 1));
 
     const alive = new Set(visible.map(([node]) => node.id));
     for (const [id, item] of this.elements) {

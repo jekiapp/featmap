@@ -12,7 +12,7 @@ Small mindmap framework in plain HTML, CSS and JS. No build step, no dependencie
 | `../index.html` | The app page with toolbar, served at the site root |
 | `map.json` | The map itself; see `AGENTS.md` for the format |
 
-A map can have many roots, arranged in a widely spaced, justified grid (every row spans the same width). A root's direct children spread right, left, bottom, then top, each with its own random color that its sub-nodes inherit and growing in the same direction.
+A map can have many roots, arranged in a widely spaced, justified grid (every row spans the same width). A root's direct children spread right, left, bottom, then top, each with its own random color that its sub-nodes inherit and growing in the same direction. A first-level node opened on its own is spread the same way, in its own color. Colors are drawn from node ids, so they look random but stay the same on every load.
 
 ES modules need a server, so open it over HTTP (from the repo root: `make start`, then `/`).
 

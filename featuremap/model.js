@@ -38,6 +38,19 @@ export function randomColor(used = [], random = Math.random) {
   return `hsl(${best}, ${62 + Math.floor(random() * 18)}%, ${32 + Math.floor(random() * 10)}%)`;
 }
 
+// A random sequence that is the same every time for the same text. Colors are drawn from the
+// node's id, so they look random but come out the same on every load.
+function seeded(text) {
+  let state = 2166136261;
+  for (const char of text) state = Math.imul(state ^ char.codePointAt(0), 16777619);
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let t = Math.imul(state ^ (state >>> 15), state | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 // Returns { node, parent } or null.
 export function find(root, id, parent = null) {
   if (root.id === id) return { node: root, parent };
@@ -49,14 +62,14 @@ export function find(root, id, parent = null) {
 }
 
 function paintRoot(root, node) {
-  node.color ??= randomColor(root.children.map((c) => c.color).filter(Boolean));
+  node.color ??= randomColor(root.children.map((c) => c.color).filter(Boolean), seeded(node.id));
 }
 
 // Gives a branch a side (the emptier one unless told) and a color unlike its root and siblings.
 function paintBranch(owner, node, side) {
   const count = (s) => owner.children.filter((c) => c !== node && c.side === s).length;
   node.side ??= side ?? SIDES.reduce((best, s) => (count(s) < count(best) ? s : best));
-  node.color ??= randomColor([owner.color, ...owner.children.map((c) => c.color)].filter(Boolean));
+  node.color ??= randomColor([owner.color, ...owner.children.map((c) => c.color)].filter(Boolean), seeded(node.id));
 }
 
 export function addChild(root, parentId, text = 'New node') {
@@ -125,13 +138,14 @@ export function idAt(root, path) {
   return node.children[slugs(node.children).indexOf(second)]?.id ?? null;
 }
 
-// The tree to lay out when one node is opened on its own. A branch grows to the right.
+// The tree to lay out when one node is opened on its own. It is arranged like a root: its
+// children spread over the four sides, keeping its color. The map itself is not changed.
 export function isolate(root, id) {
   const hit = id ? find(root, id) : null;
   if (!hit?.parent) return root;
   const { node, parent } = hit;
   if (parent === root) return { ...root, children: [node] };
-  const children = node.children.map((c) => ({ ...c, side: 'right', color: node.color }));
+  const children = node.children.map((child, i) => ({ ...child, side: SIDES[i % SIDES.length], color: node.color }));
   return { ...root, children: [{ ...node, children }] };
 }
 
