@@ -41,14 +41,16 @@ make start
 Open http://localhost:5765/, and `make stop` when done. Use `make start PORT=5800` if the port is
 taken.
 
-## Add it to a PRD repository
+## Start your own PRD
+
+Clone this repository and build on it:
 
 ```bash
-./install.sh /path/to/prd-repo
+git clone https://github.com/jekiapp/featmap.git my-prd
 ```
 
-Nothing is overwritten: if the repository already has an `index.html`, the map is installed as
-`featuremap.html`. Then ask your agent to follow `featuremap/AGENTS.md`.
+Replace the pages in `example/` with your own mockups, then ask your agent to follow
+[AGENTS.md](AGENTS.md) and build the map from them.
 
 ## Editing
 

@@ -6,17 +6,22 @@ app's features in which each node shows one mockup screen.
 The framework is plain HTML, CSS and JS with no build step and no dependencies. You do not need
 to change it to build a map; your work is the **phone files** and **`featuremap/map.json`**.
 
-## Install
+## Set up
 
-From the featmap folder:
+**In a clone of featmap** (a new PRD): everything is already in place. Replace `example/` with
+the PRD's own pages, and replace the todo map in `featuremap/map.json`. Give its top object a
+new `id` and the app's name; the browser draft is stored under that id.
+
+**In an existing PRD repository:** from the featmap folder, run
 
 ```bash
 ./install.sh /path/to/prd-repo
 ```
 
-It never overwrites an existing file. In the PRD repo, `make start` then open
-`http://localhost:5765/`. Work on a separate branch or git worktree if the user wants to try it
-without touching their main checkout.
+It never overwrites an existing file. Work on a separate branch or git worktree if the user wants
+to try it without touching their main checkout.
+
+Either way, `make start`, then open `http://localhost:5765/`.
 
 ## Build the map
 
@@ -51,7 +56,7 @@ without touching their main checkout.
 ### 3. Write `featuremap/map.json`
 
 ```json
-{ "id": "<keep the installed id>", "text": "App name", "collapsed": false, "children": [
+{ "id": "my-app-map", "text": "App name", "collapsed": false, "children": [
   { "id": "tasks", "text": "Tasks", "collapsed": false, "color": "hsl(220, 55%, 42%)", "children": [
     { "id": "tasks-today", "text": "Today", "collapsed": false,
       "page": "task/phones/today.html", "children": [] }
